@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111413" />
+  <meta name="description" content="GARAGE 09 — сучасний автосервіс. Діагностика, ремонт ходової, гальмівної системи та технічне обслуговування." />
+  <title>GARAGE 09 — автосервіс без зайвих слів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111413;
+      --ink-soft: #1b211f;
+      --paper: #f1eee6;
+      --paper-2: #e8e4da;
+      --muted: #929891;
+      --line: rgba(241,238,230,.15);
+      --orange: #f36b3f;
+      --orange-dark: #d94d27;
+      --green: #b7c9a5;
+      --white: #fffdf8;
+      --font: 'Manrope', Arial, sans-serif;
+      --mono: 'DM Mono', monospace;
+      --radius: 5px;
+      --wrap: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--wrap), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--orange); font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+    .section { padding: 112px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 48px; }
+    .section-head h2 { max-width: 660px; margin: 16px 0 0; font-size: clamp(38px, 5vw, 66px); line-height: .99; letter-spacing: -.065em; font-weight: 800; }
+    .section-head p { max-width: 330px; margin: 0 0 5px; color: #727a72; font-size: 14px; line-height: 1.8; }
+    .btn { min-height: 54px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 0 22px; border: 1px solid transparent; border-radius: 3px; background: var(--orange); color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transition: .25s ease; }
+    .btn:hover { background: #ff8055; transform: translateY(-2px); }
+    .btn svg { width: 16px; height: 16px; transition: transform .25s ease; }
+    .btn:hover svg { transform: translateX(4px); }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.32); }
+    .btn-outline:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+    /* Header */
+    .topline { background: var(--orange); color: var(--ink); font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .topline-inner { min-height: 31px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topline-right { display: flex; align-items: center; gap: 22px; }
+    .topline span { display: inline-flex; align-items: center; gap: 7px; }
+    .topline .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); display: inline-block; }
+    .header { position: absolute; z-index: 20; top: 31px; left: 0; right: 0; color: var(--white); border-bottom: 1px solid rgba(255,255,255,.16); }
+    .header-inner { height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; color: var(--ink); background: var(--orange); font: 500 18px var(--mono); transform: skew(-7deg); }
+    .brand-name { display: flex; flex-direction: column; gap: 1px; font-size: 17px; font-weight: 800; letter-spacing: .025em; line-height: 1; }
+    .brand-name small { color: rgba(255,255,255,.57); font: 9px var(--mono); letter-spacing: .2em; }
+    .nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav a { color: rgba(255,255,255,.76); font-size: 11px; font-weight: 700; transition: color .2s; }
+    .nav a:hover { color: var(--orange); }
+    .header-action { display: flex; align-items: center; gap: 18px; }
+    .phone { display: flex; flex-direction: column; align-items: end; gap: 2px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .phone small { color: rgba(255,255,255,.5); font: 9px var(--mono); letter-spacing: .1em; }
+    .header .btn { min-height: 43px; padding: 0 16px; font-size: 10px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: white; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 760px; position: relative; display: flex; align-items: center; overflow: hidden; color: var(--white); background: #121816; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,14,.96) 0%, rgba(11,15,14,.83) 38%, rgba(11,15,14,.35) 72%, rgba(11,15,14,.28) 100%), linear-gradient(0deg, rgba(11,15,14,.72), transparent 40%), url('https://as-seevetal.de/lovable-uploads/01775d38-d74a-4375-9ec7-da90f6113167.png') center 54% / cover no-repeat; transform: scale(1.015); }
+    .hero::after { content: '09'; position: absolute; right: 5.5%; bottom: -95px; color: rgba(255,255,255,.045); font-size: clamp(260px, 38vw, 570px); font-weight: 800; letter-spacing: -.12em; line-height: 1; pointer-events: none; }
+    .hero-content { position: relative; z-index: 2; padding-top: 120px; padding-bottom: 82px; }
+    .hero .eyebrow { color: var(--green); }
+    .hero h1 { max-width: 800px; margin: 25px 0 25px; font-size: clamp(56px, 8.4vw, 112px); line-height: .89; letter-spacing: -.085em; font-weight: 800; }
+    .hero h1 span { color: var(--orange); }
+    .hero-lead { max-width: 445px; color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; margin-top: 35px; flex-wrap: wrap; }
+    .hero-foot { display: flex; align-items: center; gap: 28px; margin-top: 74px; }
+    .hero-stat { display: flex; align-items: center; gap: 11px; }
+    .hero-stat strong { color: var(--orange); font: 500 27px var(--mono); letter-spacing: -.08em; }
+    .hero-stat span { max-width: 105px; color: rgba(255,255,255,.62); font-size: 10px; line-height: 1.45; }
+    .hero-divider { width: 1px; height: 34px; background: rgba(255,255,255,.24); }
+    .scroll-note { position: absolute; z-index: 2; right: max(24px, calc((100vw - var(--wrap))/2)); bottom: 46px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.55); font: 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .scroll-note::after { content: ''; width: 1px; height: 54px; background: var(--orange); }
+
+    /* Trust strip */
+    .trust-strip { background: var(--orange); color: var(--ink); }
+    .trust-inner { min-height: 91px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
+    .trust-item { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 16px; border-right: 1px solid rgba(17,20,19,.22); }
+    .trust-item:first-child { justify-content: flex-start; padding-left: 0; }
+    .trust-item:last-child { border: 0; justify-content: flex-end; padding-right: 0; }
+    .trust-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(17,20,19,.4); border-radius: 50%; font: 14px var(--mono); }
+    .trust-item span:last-child { font-size: 10px; line-height: 1.4; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+
+    /* Services */
+    .services { background: var(--paper); }
+    .services .section-head { margin-bottom: 53px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .service-card { position: relative; min-height: 395px; padding: 0; overflow: hidden; color: var(--white); background: #202522; isolation: isolate; }
+    .service-card::before { content: ''; position: absolute; z-index: -2; inset: 0; background-position: center; background-size: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .service-card:nth-child(1)::before { background-image: url('https://static.wixstatic.com/media/e12285_c08eefed7ff34c028004822a232b0ea9~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9f6dc386-698a-40c2-8ccd-71d8f4a3c946.png'); }
+    .service-card:nth-child(2)::before { background-image: url('https://jbspneuservis.cz/assets/hero-bg-BCobX1tw.jpg'); }
+    .service-card:nth-child(3)::before { background-image: url('https://dlux-performance.com/assets/dark_industrial_auto_mechanic_workshop_background-C4GaHIo9.png'); }
+    .service-card::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(10,13,12,.95) 0%, rgba(10,13,12,.54) 42%, rgba(10,13,12,.05) 100%); }
+    .service-card:hover::before { transform: scale(1.06); }
+    .service-card-content { min-height: 395px; display: flex; flex-direction: column; justify-content: end; padding: 28px; }
+    .service-index { margin-bottom: auto; align-self: flex-start; padding: 8px 10px; border: 1px solid rgba(255,255,255,.34); color: rgba(255,255,255,.8); font: 10px var(--mono); }
+    .service-card h3 { max-width: 250px; margin: 0 0 10px; font-size: 27px; line-height: 1.05; letter-spacing: -.055em; }
+    .service-card p { max-width: 290px; margin: 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.7; }
+    .service-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 23px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.23); }
+    .service-price { color: var(--orange); font: 500 12px var(--mono); }
+    .round-arrow { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--ink); font-size: 17px; transition: transform .25s; }
+    .service-card:hover .round-arrow { transform: rotate(-45deg); }
+    .services-note { display: flex; justify-content: space-between; gap: 22px; margin-top: 18px; color: #777f77; font: 10px var(--mono); }
+
+    /* About */
+    .about { background: var(--ink); color: var(--paper); overflow: hidden; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(45px, 8vw, 105px); }
+    .about-visual { position: relative; min-height: 565px; }
+    .about-image { position: absolute; inset: 0 48px 42px 0; background: url('https://autoservisani.com/assets/hero-autoservis-D5PEy5O6.jpg') center / cover no-repeat; }
+    .about-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(17,20,19,.02), rgba(17,20,19,.4)); }
+    .about-stamp { position: absolute; right: 0; bottom: 0; width: 180px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--orange); color: var(--ink); text-align: center; transform: rotate(3deg); }
+    .about-stamp strong { font: 500 51px var(--mono); letter-spacing: -.12em; }
+    .about-stamp span { max-width: 115px; font-size: 10px; line-height: 1.4; font-weight: 800; text-transform: uppercase; }
+    .about-copy .eyebrow { color: var(--green); }
+    .about-copy h2 { margin: 17px 0 23px; font-size: clamp(42px, 5.6vw, 68px); line-height: .97; letter-spacing: -.07em; }
+    .about-copy h2 em { color: var(--orange); font-style: normal; }
+    .about-copy > p { max-width: 480px; color: rgba(241,238,230,.65); font-size: 14px; line-height: 1.9; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin: 35px 0 37px; }
+    .about-point { display: flex; gap: 12px; align-items: flex-start; }
+    .check { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border: 1px solid var(--orange); color: var(--orange); font-size: 12px; }
+    .about-point strong { display: block; margin-bottom: 4px; color: var(--paper); font-size: 12px; }
+    .about-point span { display: block; color: rgba(241,238,230,.5); font-size: 10px; line-height: 1.5; }
+
+    /* Process */
+    .process { background: var(--paper-2); }
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border-top: 1px solid rgba(17,20,19,.2); }
+    .process-step { position: relative; padding: 27px 24px 8px 0; }
+    .process-step:not(:last-child)::after { content: ''; position: absolute; top: 0; right: 0; width: 1px; height: 100%; background: rgba(17,20,19,.15); }
+    .process-step:not(:first-child) { padding-left: 24px; }
+    .step-no { color: var(--orange-dark); font: 500 12px var(--mono); }
+    .process-step h3 { margin: 38px 0 11px; font-size: 20px; letter-spacing: -.04em; }
+    .process-step p { max-width: 220px; margin: 0; color: #6f766f; font-size: 11px; line-height: 1.8; }
+    .step-line { width: 35px; height: 3px; margin-top: 25px; background: var(--orange); }
+
+    /* Review quote */
+    .quote-section { background: var(--orange); color: var(--ink); padding: 88px 0; }
+    .quote-inner { display: grid; grid-template-columns: .65fr 2fr .7fr; align-items: center; gap: 40px; }
+    .quote-mark { font: 500 110px/ .6 Georgia, serif; opacity: .65; }
+    .quote-text { margin: 0; font-size: clamp(24px, 3.5vw, 42px); line-height: 1.2; letter-spacing: -.055em; font-weight: 700; }
+    .quote-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; text-align: right; }
+    .quote-meta strong { font-size: 12px; }
+    .quote-meta span { font: 9px var(--mono); text-transform: uppercase; opacity: .65; }
+    .quote-disclaimer { margin: 28px 0 0; text-align: right; opacity: .6; font: 9px var(--mono); }
+
+    /* FAQ & contact */
+    .faq-contact { background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(42px, 8vw, 110px); }
+    .faq-title h2 { margin: 16px 0 0; font-size: clamp(40px, 5vw, 62px); line-height: .98; letter-spacing: -.07em; }
+    .faq-title p { max-width: 300px; margin-top: 20px; color: #747b73; font-size: 12px; line-height: 1.8; }
+    .faq-list { border-top: 1px solid rgba(17,20,19,.22); }
+    .faq-item { border-bottom: 1px solid rgba(17,20,19,.22); }
+    .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border: 0; background: transparent; text-align: left; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 800; }
+    .faq-plus { width: 27px; height: 27px; flex: 0 0 27px; display: grid; place-items: center; border: 1px solid rgba(17,20,19,.3); border-radius: 50%; font: 17px var(--mono); transition: .2s; }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { max-width: 500px; margin: 0; padding: 0 35px 20px 0; color: #737a72; font-size: 11px; line-height: 1.85; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.open .faq-plus { background: var(--orange); border-color: var(--orange); transform: rotate(45deg); }
+
+    .contact { background: var(--ink); color: var(--paper); padding: 105px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: start; }
+    .contact-copy .eyebrow { color: var(--green); }
+    .contact-copy h2 { max-width: 510px; margin: 17px 0 22px; font-size: clamp(46px, 6vw, 75px); line-height: .94; letter-spacing: -.075em; }
+    .contact-copy h2 span { color: var(--orange); }
+    .contact-copy > p { max-width: 390px; color: rgba(241,238,230,.6); font-size: 13px; line-height: 1.8; }
+    .contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 45px; }
+    .detail-label { display: block; margin-bottom: 8px; color: rgba(241,238,230,.42); font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .detail-value { font-size: 13px; font-weight: 700; }
+    .booking-card { padding: 34px; background: #202723; border: 1px solid rgba(255,255,255,.1); }
+    .booking-card h3 { margin: 0 0 7px; font-size: 22px; letter-spacing: -.04em; }
+    .booking-card > p { margin: 0 0 25px; color: rgba(241,238,230,.52); font-size: 11px; line-height: 1.6; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 8px; color: rgba(241,238,230,.7); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 2px; outline: none; background: #171d19; color: var(--paper); font-size: 12px; transition: border .2s; }
+    .field textarea { min-height: 85px; padding-top: 13px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--orange); }
+    .field input::placeholder, .field textarea::placeholder { color: #68716a; }
+    .field select { color: #b7beb6; }
+    .booking-card .btn { width: 100%; margin-top: 4px; }
+    .form-note { margin: 13px 0 0; color: rgba(241,238,230,.37); font-size: 9px; line-height: 1.6; text-align: center; }
+    .form-feedback { display: none; margin-top: 14px; padding: 12px; border-left: 2px solid var(--green); background: rgba(183,201,165,.09); color: var(--green); font-size: 11px; line-height: 1.6; }
+    .form-feedback.visible { display: block; }
+
+    /* Footer */
+    .footer { background: #0b0e0d; color: var(--paper); }
+    .footer-main { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px 0; }
+    .footer .brand-name small { color: rgba(255,255,255,.38); }
+    .footer-tag { color: rgba(241,238,230,.45); font-size: 10px; }
+    .footer-links { display: flex; gap: 24px; color: rgba(241,238,230,.65); font-size: 10px; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-top: 1px solid rgba(255,255,255,.1); color: rgba(241,238,230,.35); font: 9px var(--mono); }
+    .mobile-cta { display: none; }
+
+    @media (max-width: 980px) {
+      .nav { gap: 16px; }
+      .nav a { font-size: 10px; }
+      .phone { display: none; }
+      .hero { min-height: 710px; }
+      .about-grid { gap: 45px; }
+      .about-visual { min-height: 490px; }
+      .about-stamp { width: 145px; height: 145px; }
+      .about-stamp strong { font-size: 42px; }
+      .contact-grid { gap: 42px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, var(--wrap)); }
+      .section { padding: 78px 0; }
+      .topline-inner { min-height: 29px; font-size: 8px; }
+      .topline-right { gap: 10px; }
+      .header { top: 29px; }
+      .header-inner { height: 70px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .brand-name { font-size: 15px; }
+      .header .header-action .btn { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav { position: fixed; inset: 99px 0 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: 22px 24px; background: var(--ink); transform: translateX(100%); transition: transform .3s ease; }
+      .nav.open { transform: translateX(0); }
+      .nav a { padding: 19px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }
+      .hero { min-height: 740px; align-items: end; }
+      .hero::before { background-position: 59% center; background-image: linear-gradient(90deg, rgba(11,15,14,.88), rgba(11,15,14,.4)), linear-gradient(0deg, rgba(11,15,14,.96) 0%, rgba(11,15,14,.62) 45%, rgba(11,15,14,.08) 100%), url('https://as-seevetal.de/lovable-uploads/01775d38-d74a-4375-9ec7-da90f6113167.png'); }
+      .hero-content { padding-top: 155px; padding-bottom: 50px; }
+      .hero h1 { font-size: clamp(55px, 15vw, 88px); margin: 22px 0 19px; }
+      .hero-lead { max-width: 360px; font-size: 13px; }
+      .hero-actions { margin-top: 27px; }
+      .hero-actions .btn { min-height: 50px; padding: 0 15px; font-size: 10px; }
+      .hero-foot { gap: 15px; margin-top: 50px; }
+      .hero-stat strong { font-size: 22px; }
+      .hero-stat span { max-width: 78px; font-size: 9px; }
+      .scroll-note { display: none; }
+      .trust-inner { grid-template-columns: 1fr 1fr; padding: 12px 0; }
+      .trust-item, .trust-item:first-child, .trust-item:last-child { min-height: 56px; justify-content: flex-start; padding: 8px 7px; border-right: 0; }
+      .trust-item:nth-child(odd) { border-right: 1px solid rgba(17,20,19,.2); }
+      .trust-item span:last-child { font-size: 9px; }
+      .section-head { display: block; margin-bottom: 32px; }
+      .section-head h2 { font-size: clamp(40px, 11vw, 59px); }
+      .section-head p { margin-top: 18px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card, .service-card-content { min-height: 335px; }
+      .service-card-content { padding: 23px; }
+      .service-card h3 { font-size: 25px; }
+      .services-note { flex-direction: column; gap: 6px; font-size: 9px; }
+      .about-grid { grid-template-columns: 1fr; gap: 45px; }
+      .about-visual { min-height: 420px; order: 2; }
+      .about-image { inset: 0 37px 34px 0; }
+      .about-stamp { width: 135px; height: 135px; }
+      .about-stamp strong { font-size: 38px; }
+      .about-copy h2 { font-size: clamp(43px, 12vw, 62px); }
+      .about-points { gap: 19px 12px; }
+      .about-point strong { font-size: 11px; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-step { padding: 23px 14px 24px 0; border-bottom: 1px solid rgba(17,20,19,.15); }
+      .process-step:not(:first-child) { padding-left: 14px; }
+      .process-step:nth-child(2)::after { display: none; }
+      .process-step:nth-child(3), .process-step:nth-child(4) { border-bottom: 0; }
+      .process-step h3 { margin-top: 27px; font-size: 18px; }
+      .process-step p { font-size: 10px; }
+      .quote-section { padding: 68px 0; }
+      .quote-inner { grid-template-columns: 38px 1fr; gap: 15px; }
+      .quote-mark { font-size: 70px; align-self: start; }
+      .quote-text { font-size: clamp(23px, 6.5vw, 34px); }
+      .quote-meta { grid-column: 2; align-items: flex-start; text-align: left; margin-top: 12px; }
+      .quote-disclaimer { text-align: left; margin-top: 20px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 35px; }
+      .faq-title h2 { font-size: clamp(43px, 12vw, 60px); }
+      .contact { padding: 78px 0 95px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .contact-copy h2 { font-size: clamp(48px, 13vw, 68px); }
+      .contact-details { margin-top: 30px; }
+      .booking-card { padding: 25px 19px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-main { align-items: flex-start; flex-direction: column; gap: 20px; padding: 28px 0; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .footer-bottom { flex-direction: column; gap: 7px; font-size: 8px; }
+      .mobile-cta { position: fixed; z-index: 25; left: 12px; right: 12px; bottom: 12px; display: block; }
+      .mobile-cta .btn { width: 100%; min-height: 51px; box-shadow: 0 8px 25px rgba(0,0,0,.28); }
+      .footer { padding-bottom: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span><i class="dot"></i> Автосервіс повного циклу</span>
+      <div class="topline-right"><span>Пн–Сб · 09:00–19:00</span><span>Запис онлайн</span></div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="GARAGE 09 — на головну">
+        <span class="brand-mark">G.</span>
+        <span class="brand-name">GARAGE 09<small>AUTO SERVICE</small></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#about">Про нас</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#faq">Питання</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+      <div class="header-action">
+        <a class="phone" href="tel:+380000000000"><span>+38 (000) 000 00 00</span><small>ЗАТЕЛЕФОНУВАТИ</small></a>
+        <a class="btn" href="#contact">Записатися <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-content">
+        <span class="eyebrow">Ремонт, якому можна довіряти</span>
+        <h1>Твоя машина.<br>Наш <span>клопіт.</span></h1>
+        <p class="hero-lead">Діагностуємо чесно, ремонтуємо уважно, пояснюємо зрозуміло. Щоб ти знав, за що платиш, і спокійно повертався на дорогу.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Записати авто <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-outline" href="#services">Переглянути послуги</a>
+        </div>
+        <div class="hero-foot">
+          <div class="hero-stat"><strong>01</strong><span>Спочатку діагностика</span></div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat"><strong>02</strong><span>Потім погодження</span></div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat"><strong>03</strong><span>І лише тоді ремонт</span></div>
+        </div>
+      </div>
+      <div class="scroll-note">Гортай нижче</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Наші принципи">
+      <div class="wrap trust-inner">
+        <div class="trust-item"><span class="trust-icon">↗</span><span>Без ремонту<br>без згоди</span></div>
+        <div class="trust-item"><span class="trust-icon">⌕</span><span>Точна<br>діагностика</span></div>
+        <div class="trust-item"><span class="trust-icon">₴</span><span>Прозорий<br>кошторис</span></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><span>Пояснюємо<br>кожен етап</span></div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Що ми робимо</span><h2>Повертаємо<br>впевненість у русі.</h2></div>
+          <p>Від планового ТО до пошуку складних несправностей. Підбираємо рішення під стан авто, а не нав'язуємо зайві роботи.</p>
+        </div>
+        <div class="service-grid">
+          <a class="service-card" href="#contact">
+            <div class="service-card-content">
+              <span class="service-index">01 / ДІАГНОСТИКА</span>
+              <h3>Знайдемо причину, а не здогадку.</h3>
+              <p>Комп'ютерна діагностика, перевірка вузлів та консультація майстра.</p>
+              <div class="service-bottom"><span class="service-price">ВІД 500 ₴ · УТОЧНЮЙТЕ</span><span class="round-arrow">↗</span></div>
+            </div>
+          </a>
+          <a class="service-card" href="#contact">
+            <div class="service-card-content">
+              <span class="service-index">02 / ХОДОВА</span>
+              <h3>Стабільність на кожному кілометрі.</h3>
+              <p>Перевірка підвіски, гальмівної системи та кермового управління.</p>
+              <div class="service-bottom"><span class="service-price">ВІД 700 ₴ · УТОЧНЮЙТЕ</span><span class="round-arrow">↗</span></div>
+            </div>
+          </a>
+          <a class="service-card" href="#contact">
+            <div class="service-card-content">
+              <span class="service-index">03 / ТЕХОБСЛУГОВУВАННЯ</span>
+              <h3>Регулярна турбота про ресурс.</h3>
+              <p>Заміна мастила, фільтрів, технічних рідин та сезонна підготовка.</p>
+              <div class="service-bottom"><span class="service-price">ВІД 600 ₴ · УТОЧНЮЙТЕ</span><span class="round-arrow">↗</span></div>
+            </div>
+          </a>
+        </div>
+        <div class="services-note"><span>* Вартість залежить від марки авто, складності робіт і запчастин.</span><span>НЕ БАЧИШ ПОТРІБНОЇ ПОСЛУГИ? НАПИШИ НАМ ↘</span></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual"><div class="about-image" role="img" aria-label="Автомобіль у сучасній ремонтній майстерні"></div><div class="about-stamp"><strong>G/09</strong><span>Менше обіцянок. Більше конкретики.</span></div></div>
+        <div class="about-copy">
+          <span class="eyebrow">Філософія GARAGE 09</span>
+          <h2>Сервіс — це<br>не магія. Це <em>майстерність.</em></h2>
+          <p>Ми віримо, що хороший автосервіс починається з нормальної розмови. Показуємо, що саме потребує уваги, пояснюємо варіанти та погоджуємо вартість до початку робіт.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span><div><strong>Жодних сюрпризів</strong><span>Усі додаткові роботи — тільки після погодження.</span></div></div>
+            <div class="about-point"><span class="check">✓</span><div><strong>Людське пояснення</strong><span>Без складних слів і тиску на клієнта.</span></div></div>
+            <div class="about-point"><span class="check">✓</span><div><strong>Увага до деталей</strong><span>Перевіряємо результат перед видачею авто.</span></div></div>
+            <div class="about-point"><span class="check">✓</span><div><strong>Чесний кошторис</strong><span>Окремо пояснюємо роботи й запчастини.</span></div></div>
+          </div>
+          <a class="btn" href="#contact">Познайомитися ближче <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Просто і зрозуміло</span><h2>Чотири кроки.<br>Жодної плутанини.</h2></div>
+          <p>Ти завжди розумієш, на якому етапі авто і що відбувається далі.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step"><span class="step-no">КРОК 01</span><h3>Залишаєш заявку</h3><p>Телефонуєш або заповнюєш коротку форму. Узгоджуємо зручний час.</p><div class="step-line"></div></article>
+          <article class="process-step"><span class="step-no">КРОК 02</span><h3>Оглядаємо авто</h3><p>Майстер проводить діагностику та фіксує виявлені проблеми.</p><div class="step-line"></div></article>
+          <article class="process-step"><span class="step-no">КРОК 03</span><h3>Погоджуємо план</h3><p>Пояснюємо обсяг робіт, терміни й вартість до початку ремонту.</p><div class="step-line"></div></article>
+          <article class="process-step"><span class="step-no">КРОК 04</span><h3>Видаємо авто</h3><p>Перевіряємо виконану роботу та розповідаємо, що було зроблено.</p><div class="step-line"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="wrap">
+        <div class="quote-inner">
+          <div class="quote-mark">“</div>
+          <blockquote class="quote-text">«Найкращий ремонт — той, після якого ти точно знаєш, за що заплатив».</blockquote>
+          <div class="quote-meta"><strong>Принцип роботи</strong><span>GARAGE 09 · AUTO SERVICE</span></div>
+        </div>
+        <p class="quote-disclaimer">ЦЕ ДЕМОНСТРАЦІЙНИЙ МАКЕТ, НЕ ВІДГУК КЛІЄНТА</p>
+      </div>
+    </section>
+
+    <section class="section faq-contact" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-title"><span class="eyebrow">FAQ</span><h2>Є питання?<br>Це нормально.</h2><p>Зібрали короткі відповіді на те, що зазвичай хочеться знати до першого візиту.</p></div>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-question" aria-expanded="true">Чи потрібно записуватися заздалегідь?<span class="faq-plus">+</span></button><div class="faq-answer"><div><p>Так, попередній запис допомагає спланувати час майстра й уникнути черги. Залиш заявку — ми зв'яжемося для підтвердження.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Чи погоджуєте вартість до ремонту?<span class="faq-plus">+</span></button><div class="faq-answer"><div><p>Так. Спочатку проводимо огляд, потім пояснюємо виявлені проблеми та кошторис. Без погодження додаткових робіт не починаємо.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Чи можна привезти власні запчастини?<span class="faq-plus">+</span></button><div class="faq-answer"><div><p>Це залежить від конкретної роботи та деталей. Обговоримо сумісність і умови до початку ремонту.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Скільки часу займає діагностика?<span class="faq-plus">+</span></button><div class="faq-answer"><div><p>Час залежить від симптомів і конструкції авто. Після первинного опису проблеми зорієнтуємо щодо тривалості перевірки.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Твій наступний крок</span>
+          <h2>Авто скаже<br><span>дякую.</span></h2>
+          <p>Залиш контакти — уточнимо деталі, зорієнтуємо по часу та допоможемо обрати потрібну послугу.</p>
+          <div class="contact-details">
+            <div><span class="detail-label">Телефон</span><a class="detail-value" href="tel:+380000000000">+38 (000) 000 00 00</a></div>
+            <div><span class="detail-label">Графік роботи</span><span class="detail-value">Пн–Сб · 09:00–19:00</span></div>
+            <div><span class="detail-label">Адреса</span><span class="detail-value">Ваша адреса, місто</span></div>
+            <div><span class="detail-label">Ми на зв'язку</span><span class="detail-value">Телефон / месенджер</span></div>
+          </div>
+        </div>
+        <form class="booking-card" id="bookingForm">
+          <h3>Запис на сервіс</h3>
+          <p>Заповни форму — і ми зв'яжемося для підтвердження.</p>
+          <div class="form-row">
+            <div class="field"><label for="clientName">Твоє ім'я</label><input id="clientName" name="name" type="text" placeholder="Наприклад, Андрій" autocomplete="name" required></div>
+            <div class="field"><label for="clientPhone">Номер телефону</label><input id="clientPhone" name="phone" type="tel" placeholder="+380 __ ___ __ __" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="carModel">Автомобіль</label><input id="carModel" name="car" type="text" placeholder="Марка та модель"></div>
+          <div class="field"><label for="serviceType">Що потрібно?</label><select id="serviceType" name="service" required><option value="" disabled selected>Оберіть послугу</option><option>Діагностика</option><option>Ремонт ходової</option><option>Технічне обслуговування</option><option>Інше / потрібна консультація</option></select></div>
+          <div class="field"><label for="comment">Коментар (необов'язково)</label><textarea id="comment" name="comment" placeholder="Опиши симптоми або зручний час"></textarea></div>
+          <button class="btn" type="submit">Надіслати заявку <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="form-note">Натискаючи кнопку, ти погоджуєшся на обробку контактних даних для зв'язку щодо заявки.</p>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-main">
+      <a class="brand" href="#top"><span class="brand-mark">G.</span><span class="brand-name">GARAGE 09<small>AUTO SERVICE</small></span></a>
+      <span class="footer-tag">Робимо так, щоб ти їхав спокійно.</span>
+      <div class="footer-links"><a href="#services">Послуги</a><a href="#about">Про нас</a><a href="#faq">Питання</a><a href="#contact">Запис</a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 GARAGE 09. ДЕМОНСТРАЦІЙНИЙ МАКЕТ.</span><span>ЗОБРАЖЕННЯ: AS-SEEVETAL · WIXSTATIC · JBS PNEUSERVIS · DLUX PERFORMANCE · AUTOSERVIS ANI</span></div>
+  </footer>
+
+  <div class="mobile-cta"><a class="btn" href="#contact">Записати авто <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Відкрити меню');
+    }));
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const feedback = document.getElementById('formFeedback');
+    bookingForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const data = new FormData(bookingForm);
+      const name = String(data.get('name') || '').trim();
+      feedback.textContent = `Дякуємо, ${name || 'друже'}! Це демонстраційна форма: для реального прийому заявок підключіть CRM, email або месенджер. Наразі дані нікуди не надсилаються.`;
+      feedback.classList.add('visible');
+      bookingForm.reset();
+    });
+  </script>
+</body>
+</html>
